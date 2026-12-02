@@ -1,5 +1,7 @@
 # StrojniNalog
 
+[![CI/CD](https://github.com/foodiebuilds/StrojniNalog/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/foodiebuilds/StrojniNalog/actions/workflows/ci-cd.yml)
+
 Spletna aplikacija za naročanje in organizacijo storitev z gradbeno mehanizacijo. Naročnik odda naročilo, organizator pripravi delovni nalog, izvajalec evidentira delo, organizator pa evidenco potrdi ali vrne v dopolnitev.
 
 ## Predvidene tehnologije
@@ -143,3 +145,14 @@ Oba načina zagona uporabljata iste podatke. Pred prehodom nazaj na celoten Comp
 ## Trenutno stanje
 
 Implementirane so funkcionalnosti MVP US-01–US-07: prijava in dostop po vlogah, naročila, razporejanje brez prekrivanja terminov stroja ali izvajalca, spremljanje izvedbe ter oddaja in obravnava evidence. Celotno aplikacijo zaganja Docker Compose; frontend in backend je mogoče razvijati tudi lokalno.
+
+## CI/CD
+
+Nameščena aplikacija: https://strojninalog-foodiebuilds.netlify.app
+
+Cevovod `.github/workflows/ci-cd.yml` se zažene ob vsakem pull requestu v `main` in ob vsakem pushu na `main`:
+
+1. **lint** – ESLint preveri frontend, `dotnet format` preveri backend in teste.
+2. **build** – zgradi frontend (`dist`) in backend (`dotnet publish`) ter oba shrani kot artefakta.
+3. **test** – zažene teste frontenda (Vitest) in backenda (xUnit) ter shrani poročilo o pokritosti kode kot artefakt.
+4. **deploy** – samo ob pushu na `main` in samo, če so lint, build in test uspešni. Backend iz artefakta zapakira v Docker sliko (GitHub Container Registry) in ga namesti na Render, frontend iz artefakta na Netlify. Keycloak teče na Renderju, podatkovna baza PostgreSQL na Azure.

@@ -117,3 +117,57 @@ jobs:
           path: |
             frontend/coverage
             coverage/backend
+
+  deploy:
+    needs: [lint, build, test]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: backend
+          path: backend
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: frontend
+          path: frontend
+
+      - name: Backend – Docker slika iz artefakta (GHCR)
+        run: |
+          cat > Dockerfile <<'EOF'
+          FROM mcr.microsoft.com/dotnet/aspnet:10.0
+          LABEL org.opencontainers.image.source=https://github.com/foodiebuilds/StrojniNalog
+          WORKDIR /app
+          COPY backend/ .
+          ENV ASPNETCORE_HTTP_PORTS=10000
+          EXPOSE 10000
+          ENTRYPOINT ["dotnet", "StrojniNalog.Api.dll"]
+          EOF
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker build -t ghcr.io/foodiebuilds/strojninalog-api:latest .
+          docker push ghcr.io/foodiebuilds/strojninalog-api:latest
+
+      - name: Backend – Render
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_API }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "Skrivnost RENDER_DEPLOY_HOOK_API ni nastavljena, namestitev na Render je preskočena."
+          else
+            curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK"
+          fi
+
+      - name: Frontend – Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: npx --yes netlify-cli@27.20.1 deploy --dir=frontend --no-build --prod
