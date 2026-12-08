@@ -15,7 +15,7 @@ Vzorec v obstoječi kodi: `frontend/src/features/narocila/`.
    - validacija v `validation/xxxValidation.ts` vrne objekt napak (vzorec `narociloValidation.ts`)
    - test v `validation/xxxValidation.test.ts` (Vitest, `describe` in `it` s slovenskimi opisi)
    - napake API preslikaj kot v `mapNarociloApiErrors.ts`
-6. **Komponente** iz `components/ui/` (`Button`, `Card`, `InputField`, `TextareaField`, `SelectField`, `LoadingState`, `EmptyState`, `StatusBadge`). CSS je v datoteki z istim imenom kot komponenta.
+6. **Komponente** iz `components/ui/` (`Button`, `Card`, `InputField`, `TextareaField`, `SelectField`, `LoadingState`, `EmptyState`, `StatusBadge`). CSS je v datoteki z istim imenom kot komponenta. Če ima druga funkcionalnost že enak videz (tabela, obrazec), njen CSS uvozi izrecno (npr. `import '../../narocila/components/NarociloForm.css'`) namesto nove datoteke.
 7. **Stran** v `pages/XxxPage.tsx`:
    - pot dodaj v `app/AppRoutes.tsx` znotraj `ProtectedRoute` z ustreznimi `allowedRoles`
    - povezavo dodaj v `components/layout/AppNavigation.tsx`, vidno samo tem vlogam

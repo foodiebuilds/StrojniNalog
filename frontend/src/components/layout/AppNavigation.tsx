@@ -9,12 +9,14 @@ export function AppNavigation() {
   const canViewWorkOrders = user?.roles.some(
     role => role === 'organizator' || role === 'izvajalec',
   )
+  const isOrganizator = user?.roles.includes('organizator')
 
   return (
     <nav className="app-navigation" aria-label="Glavna navigacija">
       <NavLink to="/" end>Račun</NavLink>
       {canViewOrders && <NavLink to="/narocila">Naročila</NavLink>}
       {canViewWorkOrders && <NavLink to="/delovni-nalogi">Delovni nalogi</NavLink>}
+      {isOrganizator && <NavLink to="/storitve">Storitve</NavLink>}
     </nav>
   )
 }
