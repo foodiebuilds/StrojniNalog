@@ -19,7 +19,8 @@ public class NarociloBll(AppDbContext context)
             {
                 Id = x.Id,
                 Naziv = x.Naziv,
-                Opis = x.Opis
+                Opis = x.Opis,
+                Aktivna = x.Aktivna
             })
             .ToListAsync(cancellationToken);
     }

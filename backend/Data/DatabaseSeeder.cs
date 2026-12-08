@@ -12,11 +12,9 @@ public static class DatabaseSeeder
             new() { Naziv = "Prevoz materiala", Opis = "Prevoz zemlje, peska in drugega materiala." },
             new() { Naziv = "Urejanje terena", Opis = "Izravnava in priprava terena." }
         ];
-        foreach (var storitev in storitve)
-        {
-            if (!context.VrsteStoritev.Any(x => x.Naziv == storitev.Naziv))
-                context.VrsteStoritev.Add(storitev);
-        }
+        // Samo v prazno tabelo, da se preimenovana storitev ne vrne s starim nazivom.
+        if (!context.VrsteStoritev.Any())
+            context.VrsteStoritev.AddRange(storitve);
 
         Stroj[] stroji =
         [

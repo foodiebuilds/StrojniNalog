@@ -26,6 +26,7 @@ builder.Services.AddKeycloakAuthentication(builder.Configuration, builder.Enviro
 builder.Services.AddFrontendCors(builder.Configuration);
 
 builder.Services.AddScoped<NarociloBll>();
+builder.Services.AddScoped<VrstaStoritveBll>();
 builder.Services.AddScoped<StrojBll>();
 builder.Services.AddScoped<IzvajalecBll>();
 builder.Services.AddScoped<DelovniNalogBll>();

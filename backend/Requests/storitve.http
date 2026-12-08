@@ -1,0 +1,75 @@
+@baseUrl = http://localhost:5176
+@vrstaStoritveId = 1
+
+### Seznam vseh storitev
+# @prompt accessToken Prilepi dostopni žeton organizatorja
+GET {{baseUrl}}/api/vrste-storitev
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+### Nova storitev
+# @prompt accessToken Prilepi dostopni žeton organizatorja
+POST {{baseUrl}}/api/vrste-storitev
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "naziv": "Rušenje",
+  "opis": "Rušenje manjših objektov."
+}
+
+### Nova storitev brez naziva (400)
+# @prompt accessToken Prilepi dostopni žeton organizatorja
+POST {{baseUrl}}/api/vrste-storitev
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "naziv": "   "
+}
+
+### Deaktivacija storitve
+# @prompt accessToken Prilepi dostopni žeton organizatorja
+PUT {{baseUrl}}/api/vrste-storitev/{{vrstaStoritveId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "naziv": "Izkop",
+  "opis": "Izkopi z gradbeno mehanizacijo.",
+  "aktivna": false
+}
+
+### Ponovna aktivacija storitve
+# @prompt accessToken Prilepi dostopni žeton organizatorja
+PUT {{baseUrl}}/api/vrste-storitev/{{vrstaStoritveId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "naziv": "Izkop",
+  "opis": "Izkopi z gradbeno mehanizacijo.",
+  "aktivna": true
+}
+
+### Posodobitev neobstoječe storitve (404)
+# @prompt accessToken Prilepi dostopni žeton organizatorja
+PUT {{baseUrl}}/api/vrste-storitev/999999
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "naziv": "Izkop",
+  "aktivna": true
+}
+
+### Seznam vseh storitev kot naročnik (403)
+# @prompt accessToken Prilepi dostopni žeton naročnika
+GET {{baseUrl}}/api/vrste-storitev
+Authorization: Bearer {{accessToken}}
+Accept: application/json
