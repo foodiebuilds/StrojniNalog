@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.pfx)",
+      "Bash(*.env*)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(git push *)",
+      "Bash(git commit *)",
+      "Bash(git reset --hard *)"
+    ],
+    "ask": [
+      "Bash(rm *)",
+      "Edit(/backend/Data/Migrations/**)",
+      "Edit(/.github/workflows/**)",
+      "Edit(/docker-compose.yml)",
+      "Edit(/docker/**)",
+      "Edit(**/Dockerfile)",
+      "Edit(**/.env.example)",
+      "Edit(**/appsettings*.json)",
+      "Edit(**/launchSettings.json)",
+      "Edit(**/package.json)",
+      "Edit(**/*.csproj)",
+      "Edit(/AGENTS.md)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/.mcp.json)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/format.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}
