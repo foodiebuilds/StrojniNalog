@@ -1,6 +1,6 @@
 # MCP strežnik StrojniNalog
 
-Strežnik `strojninalog` agentu (npr. Claude Code) omogoča delo s stroji. Teče lokalno prek stdio in kliče obstoječi API backenda (privzeto http://localhost:5176). Pravila, pravice in validacija ostanejo v backendu.
+Strežnik `strojninalog` agentu (npr. Claude Code) omogoča delo s stroji. Teče lokalno prek stdio in kliče obstoječi API backenda (privzeto http://localhost:5176). Poslovna pravila in pravice ostanejo v backendu, strežnik pred klicem preveri samo obliko argumentov.
 
 ## Zahteve
 

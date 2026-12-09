@@ -9,7 +9,7 @@ const clientId = process.env.MCP_CLIENT_ID ?? 'strojninalog-mcp'
 const clientSecret = process.env.MCP_CLIENT_SECRET
 
 async function pridobiZeton() {
-  if (!clientSecret || clientSecret.startsWith('${')) {
+  if (!clientSecret) {
     throw new Error('Okoljska spremenljivka MCP_CLIENT_SECRET ni nastavljena.')
   }
   const odgovor = await fetch(`${keycloakUrl}/realms/strojninalog/protocol/openid-connect/token`, {
