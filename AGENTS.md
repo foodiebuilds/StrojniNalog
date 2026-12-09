@@ -90,7 +90,7 @@ Omejitve so nastavljene v `.claude/settings.json`:
 - Agent ne bere `.env` (gesla) in zasebnih ključev (`*.pem`, `*.key`, `*.pfx`). Ukazi lupine, ki omenjajo `.env`, so prepovedani.
 - Prepovedani ukazi: `rm -rf`, `git push` (tudi `--force`), `git commit`, `git reset --hard`. Commit, push in pull request naredi uporabnik.
 - Za `rm` in urejanje zaščitenih datotek (seznam zgoraj) Claude Code vpraša uporabnika.
-- Po vsakem urejanju datoteke `.ts`, `.tsx` ali `.cs` hook (`.claude/hooks/format.mjs`) zažene `eslint --fix` ali `dotnet format whitespace`. Če hook javi napako, jo popravi.
+- Po vsakem urejanju datoteke .tsali.tsxvfrontend/srcali datoteke.cs hook (.claude/hooks/format.mjs) zažene eslint --fixalidotnet format whitespace. Če hook javi napako, jo popravi.
 
 ## MCP
 
