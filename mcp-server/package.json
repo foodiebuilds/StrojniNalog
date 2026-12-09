@@ -1,0 +1,17 @@
+{
+  "name": "strojninalog-mcp-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "6.0.3"
+  }
+}

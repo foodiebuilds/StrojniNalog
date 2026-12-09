@@ -18,9 +18,11 @@ Ukaze poganjaj v korenu repozitorija, razen kjer je naveden `cd`.
 | Gradnja backend | `dotnet build backend/StrojniNalog.Api.csproj` |
 | Zagon celotne aplikacije | `docker compose up -d --build` |
 | Zagon frontenda za razvoj | `cd frontend && npm run dev` |
+| Namestitev MCP strežnika | `cd mcp-server && npm ci` |
+| Preverjanje tipov MCP strežnika | `cd mcp-server && npm run typecheck` |
 
 Zahteve okolja: .NET SDK 10 in Node.js 24 z npm za lint, teste in gradnjo, Docker z Docker Compose za zagon aplikacije.
-Lint, testi in gradnja ne rabijo baze ali Dockerja. Enake ukaze poganja CI (`.github/workflows/ci-cd.yml`).
+Lint, testi in gradnja ne rabijo baze ali Dockerja. Enake ukaze, razen za `mcp-server`, poganja CI (`.github/workflows/ci-cd.yml`).
 Za zagon aplikacije mora uporabnik prej pripraviti `.env` (README, razdelek »Lokalni zagon«). Agent tega ne dela.
 Naslovi: aplikacija http://localhost:5173, API http://localhost:5176, Keycloak http://localhost:8080.
 
@@ -37,6 +39,7 @@ Naslovi: aplikacija http://localhost:5173, API http://localhost:5176, Keycloak h
   - `app/AppRoutes.tsx` – poti, `components/layout/AppNavigation.tsx` – meni
   - `components/ui/` – skupne komponente
 - `tests/StrojniNalog.Api.Tests/` – testi backenda (xUnit)
+- `mcp-server/` – MCP strežnik za agenta (TypeScript), kliče API backenda
 - `docs/` – dokumentacija, `docs/specs/` – specifikacije novih funkcionalnosti
 - `docker/`, `docker-compose.yml` – lokalno okolje (PostgreSQL, Keycloak)
 
@@ -92,3 +95,4 @@ Omejitve so nastavljene v `.claude/settings.json`:
 ## MCP
 
 - `playwright` (`.mcp.json`) – brskalnik Microsoft Edge za preverjanje strani na http://localhost:5173. V Keycloak se v odprtem oknu prijavi uporabnik sam. Agent gesel ne vpisuje.
+- `strojninalog` (`.mcp.json`) – orodja za stroje prek API backenda. Rabi zagnano aplikacijo in skrivnost v `mcp-server/.env`, ki jo pripravi uporabnik (agent je ne bere). Opis v `mcp-server/README.md`.

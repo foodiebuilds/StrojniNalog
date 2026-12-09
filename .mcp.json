@@ -3,6 +3,10 @@
     "playwright": {
       "command": "npx",
       "args": ["@playwright/mcp@latest", "--browser", "msedge"]
+    },
+    "strojninalog": {
+      "command": "node",
+      "args": ["--env-file-if-exists=mcp-server/.env", "mcp-server/src/index.ts"]
     }
   }
 }
