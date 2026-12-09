@@ -21,11 +21,9 @@ public static class DatabaseSeeder
             new() { Oznaka = "BAG-01", Naziv = "Bager" },
             new() { Oznaka = "KAM-01", Naziv = "Tovornjak" }
         ];
-        foreach (var stroj in stroji)
-        {
-            if (!context.Stroji.Any(x => x.Oznaka == stroj.Oznaka))
-                context.Stroji.Add(stroj);
-        }
+        // Samo v prazno tabelo, da se stroj s spremenjeno oznako ne vrne s staro oznako.
+        if (!context.Stroji.Any())
+            context.Stroji.AddRange(stroji);
 
         context.SaveChanges();
     }

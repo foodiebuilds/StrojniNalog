@@ -8,6 +8,7 @@ import { NarociloPodrobnostiPage } from '../features/narocila/pages/NarociloPodr
 import { PripravaNalogaPage } from '../features/delovni-nalogi/pages/PripravaNalogaPage'
 import { DelovniNalogPodrobnostiPage } from '../features/delovni-nalogi/pages/DelovniNalogPodrobnostiPage'
 import { StoritvePage } from '../features/storitve/pages/StoritvePage'
+import { StrojiPage } from '../features/stroji/pages/StrojiPage'
 
 export function AppRoutes() {
   return (
@@ -26,6 +27,7 @@ export function AppRoutes() {
       <Route element={<ProtectedRoute allowedRoles={['organizator']} />}>
         <Route path="/narocila/:id/delovni-nalog/novo" element={<PripravaNalogaPage />} />
         <Route path="/storitve" element={<StoritvePage />} />
+        <Route path="/stroji" element={<StrojiPage />} />
       </Route>
       <Route element={<ProtectedRoute allowedRoles={['organizator', 'izvajalec', 'narocnik']} />}>
         <Route path="/delovni-nalogi/:id" element={<DelovniNalogPodrobnostiPage />} />

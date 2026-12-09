@@ -19,6 +19,7 @@ Ukaze poganjaj v korenu repozitorija, razen kjer je naveden `cd`.
 | Zagon celotne aplikacije | `docker compose up -d --build` |
 | Zagon frontenda za razvoj | `cd frontend && npm run dev` |
 
+Zahteve okolja: .NET SDK 10 in Node.js 24 z npm za lint, teste in gradnjo, Docker z Docker Compose za zagon aplikacije.
 Lint, testi in gradnja ne rabijo baze ali Dockerja. Enake ukaze poganja CI (`.github/workflows/ci-cd.yml`).
 Za zagon aplikacije mora uporabnik prej pripraviti `.env` (README, razdelek »Lokalni zagon«). Agent tega ne dela.
 Naslovi: aplikacija http://localhost:5173, API http://localhost:5176, Keycloak http://localhost:8080.

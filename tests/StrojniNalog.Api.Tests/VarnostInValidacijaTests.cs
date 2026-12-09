@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using StrojniNalog.Api.Controllers;
 using StrojniNalog.Api.DTO.Narocila;
 using StrojniNalog.Api.DTO.Storitve;
+using StrojniNalog.Api.DTO.Stroji;
 using StrojniNalog.Api.Security;
 
 namespace StrojniNalog.Api.Tests;
@@ -70,5 +71,43 @@ public class VarnostInValidacijaTests
         var atribut = typeof(VrsteStoritevController).GetMethod(akcija)!.GetCustomAttribute<AuthorizeAttribute>();
 
         Assert.Equal(AppRoles.Organizator, atribut?.Roles);
+    }
+
+    [Theory]
+    [InlineData("", "Bager", "Vnesite oznako stroja.")]
+    [InlineData("   ", "Bager", "Vnesite oznako stroja.")]
+    [InlineData("BAG-02", "", "Vnesite naziv stroja.")]
+    [InlineData("BAG-02", "   ", "Vnesite naziv stroja.")]
+    public void StrojBrezOznakeAliNazivaNiVeljaven(string oznaka, string naziv, string sporocilo)
+    {
+        var dto = new ShraniStrojDto { Oznaka = oznaka, Naziv = naziv };
+        var napake = new List<ValidationResult>();
+
+        var veljavno = Validator.TryValidateObject(dto, new ValidationContext(dto), napake, validateAllProperties: true);
+
+        Assert.False(veljavno);
+        Assert.Contains(napake, napaka => napaka.ErrorMessage == sporocilo);
+    }
+
+    [Fact]
+    public void StrojBrezOpisaJeVeljaven()
+    {
+        var dto = new ShraniStrojDto { Oznaka = "BAG-02", Naziv = "Bager" };
+
+        var veljavno = Validator.TryValidateObject(dto, new ValidationContext(dto), [], validateAllProperties: true);
+
+        Assert.True(veljavno);
+    }
+
+    [Fact]
+    public void UrejanjeStrojevJeDovoljenoSamoOrganizatorju()
+    {
+        var atribut = typeof(StrojiController).GetCustomAttribute<AuthorizeAttribute>();
+        var anonimneAkcije = typeof(StrojiController)
+            .GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
+            .Where(metoda => metoda.GetCustomAttribute<AllowAnonymousAttribute>() is not null);
+
+        Assert.Equal(AppRoles.Organizator, atribut?.Roles);
+        Assert.Empty(anonimneAkcije);
     }
 }
