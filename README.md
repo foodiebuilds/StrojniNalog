@@ -144,7 +144,7 @@ Oba načina zagona uporabljata iste podatke. Pred prehodom nazaj na celoten Comp
 
 ## Trenutno stanje
 
-Implementirane so funkcionalnosti MVP US-01–US-07: prijava in dostop po vlogah, naročila, razporejanje brez prekrivanja terminov stroja ali izvajalca, spremljanje izvedbe ter oddaja in obravnava evidence. Celotno aplikacijo zaganja Docker Compose; frontend in backend je mogoče razvijati tudi lokalno.
+Implementirane so funkcionalnosti MVP US-01–US-07: prijava in dostop po vlogah, naročila, razporejanje brez prekrivanja terminov stroja ali izvajalca, spremljanje izvedbe ter oddaja in obravnava evidence. Po MVP sta dodani še US-08 (upravljanje ponudbe storitev) in US-09 (vodenje razpoložljivosti strojev). Celotno aplikacijo zaganja Docker Compose; frontend in backend je mogoče razvijati tudi lokalno.
 
 ## CI/CD
 

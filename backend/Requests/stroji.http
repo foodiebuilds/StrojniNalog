@@ -1,7 +1,96 @@
 @baseUrl = http://localhost:5176
+@strojId = 1
 
 ### Razpoložljivi stroji
 # @prompt accessToken
 GET {{baseUrl}}/api/stroji/razpolozljivi
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+### Seznam vseh strojev
+# @prompt accessToken Prilepi dostopni žeton organizatorja
+GET {{baseUrl}}/api/stroji
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+### Nov stroj
+# @prompt accessToken Prilepi dostopni žeton organizatorja
+POST {{baseUrl}}/api/stroji
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "oznaka": "VAL-01",
+  "naziv": "Valjar",
+  "opis": "Valjar za utrjevanje podlage."
+}
+
+### Nov stroj brez oznake (400)
+# @prompt accessToken Prilepi dostopni žeton organizatorja
+POST {{baseUrl}}/api/stroji
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "oznaka": "   ",
+  "naziv": "Valjar"
+}
+
+### Nov stroj z oznako, ki jo že uporablja drug stroj (400)
+# @prompt accessToken Prilepi dostopni žeton organizatorja
+POST {{baseUrl}}/api/stroji
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "oznaka": " BAG-01 ",
+  "naziv": "Bager"
+}
+
+### Označitev nerazpoložljivosti
+# @prompt accessToken Prilepi dostopni žeton organizatorja
+PUT {{baseUrl}}/api/stroji/{{strojId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "oznaka": "BAG-01",
+  "naziv": "Bager",
+  "razpolozljiv": false
+}
+
+### Ponovna razpoložljivost
+# @prompt accessToken Prilepi dostopni žeton organizatorja
+PUT {{baseUrl}}/api/stroji/{{strojId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "oznaka": "BAG-01",
+  "naziv": "Bager",
+  "razpolozljiv": true
+}
+
+### Posodobitev neobstoječega stroja (404)
+# @prompt accessToken Prilepi dostopni žeton organizatorja
+PUT {{baseUrl}}/api/stroji/999999
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "oznaka": "BAG-01",
+  "naziv": "Bager",
+  "razpolozljiv": true
+}
+
+### Seznam vseh strojev kot naročnik (403)
+# @prompt accessToken Prilepi dostopni žeton naročnika
+GET {{baseUrl}}/api/stroji
 Authorization: Bearer {{accessToken}}
 Accept: application/json

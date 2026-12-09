@@ -17,6 +17,7 @@ export function AppNavigation() {
       {canViewOrders && <NavLink to="/narocila">Naročila</NavLink>}
       {canViewWorkOrders && <NavLink to="/delovni-nalogi">Delovni nalogi</NavLink>}
       {isOrganizator && <NavLink to="/storitve">Storitve</NavLink>}
+      {isOrganizator && <NavLink to="/stroji">Stroji</NavLink>}
     </nav>
   )
 }
