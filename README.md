@@ -29,6 +29,7 @@ Spletna aplikacija za naročanje in organizacijo storitev z gradbeno mehanizacij
 
 - `frontend/` – uporabniški vmesnik.
 - `backend/` – API, poslovna pravila in dostop do podatkov.
+- `mcp-server/` – MCP strežnik za agenta, ki kliče API backenda.
 - `docs/` – projektna dokumentacija, wireframe-i in ADR.
 
 ## Lokalni zagon z Docker Compose
@@ -164,8 +165,8 @@ Projekt je pripravljen za delo s kodirnim agentom **Claude Code**.
 ### Zagon agenta
 
 1. Namestite Claude Code in se prijavite (https://code.claude.com/docs).
-2. V korenski mapi repozitorija zaženite `claude`.
-3. Ob prvem zagonu potrdite zaupanje mapi in MCP strežnik `playwright` iz `.mcp.json`. Povezavo preverite z ukazom `/mcp`.
+2. Skrivnost odjemalca `strojninalog-mcp` vpišite v `mcp-server/.env` (predloga `mcp-server/.env.example`, glej `mcp-server/README.md`), nato v korenski mapi repozitorija zaženite `claude`.
+3. Ob prvem zagonu potrdite zaupanje mapi ter MCP strežnika `playwright` in `strojninalog` iz `.mcp.json`. Povezavo preverite z ukazom `/mcp`.
 4. Za preverjanje strani zaženite aplikacijo (razdelek »Lokalni zagon z Docker Compose«) in se v oknu brskalnika, ki ga odpre Playwright, prijavite sami.
 
 ### Datoteke za agenta
@@ -178,5 +179,6 @@ Projekt je pripravljen za delo s kodirnim agentom **Claude Code**.
 | `.claude/hooks/format.mjs` | Hook po urejanju zažene `eslint --fix` ali `dotnet format whitespace`. |
 | `.claude/skills/nova-api-koncna-tocka/` | Postopek za novo končno točko API v backendu. |
 | `.claude/skills/nova-stran/` | Postopek za novo stran ali komponento v frontendu. |
-| `.mcp.json` | MCP strežnik Playwright za preverjanje aplikacije v brskalniku. |
+| `.mcp.json` | MCP strežnika: `playwright` za preverjanje aplikacije v brskalniku in `strojninalog` za stroje prek API backenda. |
+| `mcp-server/` | MCP strežnik `strojninalog` (TypeScript), opis v `mcp-server/README.md`. |
 | `docs/specs/` | Specifikacije, tehnični načrti in naloge funkcionalnosti, razvitih z agentom. |
